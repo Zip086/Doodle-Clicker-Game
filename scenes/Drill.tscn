@@ -1,0 +1,280 @@
+[gd_scene load_steps=40 format=3 uid="uid://dptnb8aavp50o"]
+
+[ext_resource type="Script" uid="uid://btixhhmot7kff" path="res://scripts/drill.gd" id="1_1oa0e"]
+[ext_resource type="Texture2D" uid="uid://fbexmfgrdpu8" path="res://sprites/Doodle Miner.png" id="1_x0s4u"]
+[ext_resource type="Texture2D" uid="uid://b2c24upqibily" path="res://sprites/Doodle Miner (Emerald).png" id="2_3p6te"]
+[ext_resource type="FontFile" uid="uid://dii4qenw8m3bf" path="res://fonts/DoodleGiggle-zrpB0.ttf" id="2_86al2"]
+[ext_resource type="Texture2D" uid="uid://dnhxyfag55koi" path="res://sprites/Doodle Miner (Gold).png" id="2_bagsx"]
+[ext_resource type="Texture2D" uid="uid://dfe3bf7rwyxvb" path="res://sprites/$.png" id="2_i8m1t"]
+[ext_resource type="Texture2D" uid="uid://d4ddiag51s3l2" path="res://sprites/Doodle Miner (Sapphire).png" id="4_m1e2a"]
+[ext_resource type="Texture2D" uid="uid://bc4f0wmijrt21" path="res://sprites/Doodle Miner (Ruby).png" id="5_k8wud"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hrt8p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k8wud"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_86al2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tmcvh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_scir3"]
+atlas = ExtResource("2_3p6te")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rn42"]
+atlas = ExtResource("2_3p6te")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e21jn"]
+atlas = ExtResource("2_3p6te")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4jqd"]
+atlas = ExtResource("2_3p6te")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hrt8p"]
+atlas = ExtResource("2_bagsx")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfwxy"]
+atlas = ExtResource("2_bagsx")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dk35"]
+atlas = ExtResource("2_bagsx")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nh0yy"]
+atlas = ExtResource("2_bagsx")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i8m1t"]
+atlas = ExtResource("1_x0s4u")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1oa0e"]
+atlas = ExtResource("1_x0s4u")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bagsx"]
+atlas = ExtResource("1_x0s4u")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m1e2a"]
+atlas = ExtResource("1_x0s4u")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rx3tf"]
+atlas = ExtResource("5_k8wud")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qwloo"]
+atlas = ExtResource("5_k8wud")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6wws"]
+atlas = ExtResource("5_k8wud")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ueij4"]
+atlas = ExtResource("5_k8wud")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w345t"]
+atlas = ExtResource("4_m1e2a")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fm1d5"]
+atlas = ExtResource("4_m1e2a")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mvjje"]
+atlas = ExtResource("4_m1e2a")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqabg"]
+atlas = ExtResource("4_m1e2a")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3p6te"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_scir3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rn42")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e21jn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j4jqd")
+}],
+"loop": true,
+"name": &"Emerald",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hrt8p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tfwxy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2dk35")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nh0yy")
+}],
+"loop": true,
+"name": &"Gold",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i8m1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1oa0e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bagsx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m1e2a")
+}],
+"loop": true,
+"name": &"Iron",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rx3tf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qwloo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6wws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ueij4")
+}],
+"loop": true,
+"name": &"Ruby",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w345t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fm1d5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mvjje")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqabg")
+}],
+"loop": true,
+"name": &"Sapphire",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k8wud"]
+size = Vector2(59, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3p6te"]
+atlas = ExtResource("2_i8m1t")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k8wud"]
+atlas = ExtResource("2_i8m1t")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86al2"]
+atlas = ExtResource("2_i8m1t")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmcvh"]
+atlas = ExtResource("2_i8m1t")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hrt8p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3p6te")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k8wud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86al2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmcvh")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.0
+}]
+
+[node name="Drill" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_1oa0e")
+
+[node name="Button" type="Button" parent="."]
+z_index = 50
+offset_left = -27.0
+offset_top = -14.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hrt8p")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_k8wud")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_86al2")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_tmcvh")
+
+[node name="UpgradeButton" type="Button" parent="Button"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 50.0
+offset_right = 149.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("2_86al2")
+theme_override_font_sizes/font_size = 16
+text = "Upgrade $100"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_3p6te")
+animation = &"Iron"
+autoplay = "Iron"
+frame_progress = 0.0592197
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(2.5, 11.5)
+shape = SubResource("RectangleShape2D_k8wud")
+
+[node name="MoneyAnimation" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-16, 1)
+sprite_frames = SubResource("SpriteFrames_hrt8p")
+autoplay = "default"
+frame_progress = 0.73847
+
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button/UpgradeButton" to="." method="_on_upgrade_button_pressed"]
+[connection signal="animation_looped" from="MoneyAnimation" to="." method="_on_money_animation_animation_looped"]

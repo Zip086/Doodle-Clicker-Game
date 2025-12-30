@@ -1,0 +1,131 @@
+[gd_scene load_steps=15 format=3 uid="uid://51gocdfuo2bv"]
+
+[ext_resource type="Texture2D" uid="uid://c8eqyxifc1xjl" path="res://sprites/Flashing Rock.png" id="1_bpoff"]
+[ext_resource type="Script" uid="uid://ckxiqtam4syx6" path="res://scripts/rock.gd" id="1_wmx41"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bpoff"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ihvb"]
+atlas = ExtResource("1_bpoff")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wmx41"]
+atlas = ExtResource("1_bpoff")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hfn2"]
+atlas = ExtResource("1_bpoff")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ym0d0"]
+atlas = ExtResource("1_bpoff")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tl666"]
+atlas = ExtResource("1_bpoff")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlgs7"]
+atlas = ExtResource("1_bpoff")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pml0n"]
+atlas = ExtResource("1_bpoff")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osv8b"]
+atlas = ExtResource("1_bpoff")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtki3"]
+atlas = ExtResource("1_bpoff")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etta6"]
+atlas = ExtResource("1_bpoff")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jlgs7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ihvb")
+}],
+"loop": true,
+"name": &"Emerald",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wmx41")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hfn2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ym0d0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tl666")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jlgs7")
+}],
+"loop": true,
+"name": &"Flashing",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pml0n")
+}],
+"loop": true,
+"name": &"Gold",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osv8b")
+}],
+"loop": true,
+"name": &"Iron",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtki3")
+}],
+"loop": true,
+"name": &"Ruby",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_etta6")
+}],
+"loop": true,
+"name": &"Sapphire",
+"speed": 5.0
+}]
+
+[node name="Rock" type="CharacterBody2D"]
+texture_filter = 1
+collision_layer = 6
+collision_mask = 7
+script = ExtResource("1_wmx41")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+scale = Vector2(1.5, 1.5)
+shape = SubResource("RectangleShape2D_bpoff")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_jlgs7")
+animation = &"Iron"
+autoplay = "Iron"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,107 @@
+[gd_scene load_steps=16 format=3 uid="uid://c5flc1tecmwn7"]
+
+[ext_resource type="Texture2D" uid="uid://ckm0t47vmkwgm" path="res://sprites/Stick Dude (Running).png" id="1_1pscg"]
+[ext_resource type="Script" uid="uid://inq4hvt7pjly" path="res://scripts/stick_dude.gd" id="1_iq1bo"]
+[ext_resource type="Texture2D" uid="uid://bd3ne3jgct8qh" path="res://sprites/Stick Dude.png" id="1_p1r2e"]
+[ext_resource type="Texture2D" uid="uid://bswopa4oi3i02" path="res://sprites/Stick Dude (mining).png" id="3_ikc55"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iq1bo"]
+atlas = ExtResource("1_p1r2e")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikc55"]
+atlas = ExtResource("1_p1r2e")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnoir"]
+atlas = ExtResource("3_ikc55")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uya43"]
+atlas = ExtResource("3_ikc55")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_44a40"]
+atlas = ExtResource("3_ikc55")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mpcjb"]
+atlas = ExtResource("1_1pscg")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8s3el"]
+atlas = ExtResource("1_1pscg")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3k6uv"]
+atlas = ExtResource("1_1pscg")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bixnp"]
+atlas = ExtResource("1_1pscg")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yptlw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iq1bo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikc55")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnoir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uya43")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_44a40")
+}],
+"loop": true,
+"name": &"mining",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpcjb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8s3el")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3k6uv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bixnp")
+}],
+"loop": true,
+"name": &"running",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p1r2e"]
+height = 40.0
+
+[node name="Stick Dude" type="CharacterBody2D"]
+texture_filter = 1
+collision_mask = 6
+script = ExtResource("1_iq1bo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_yptlw")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+scale = Vector2(0.75, 0.75)
+shape = SubResource("CapsuleShape2D_p1r2e")
+
+[connection signal="animation_looped" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_looped"]
